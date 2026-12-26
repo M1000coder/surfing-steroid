@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Board volume guide",
+    "unit": "litres",
+    "fields": [
+      {
+        "label": "Weight (kg)",
+        "default": 75.0
+      },
+      {
+        "label": "Litres per kg",
+        "default": 0.45
+      }
+    ],
+    "expr": "a*b"
+  },
+  {
+    "name": "Wave period power",
+    "unit": "kW/m",
+    "fields": [
+      {
+        "label": "Height (m)",
+        "default": 1.6
+      },
+      {
+        "label": "Period (s)",
+        "default": 11.0
+      }
+    ],
+    "expr": "0.49*a*a*b"
+  },
+  {
+    "name": "Paddle out time",
+    "unit": "minutes",
+    "fields": [
+      {
+        "label": "Distance (m)",
+        "default": 220.0
+      },
+      {
+        "label": "Speed (m/min)",
+        "default": 45.0
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Session waves",
+    "unit": "waves",
+    "fields": [
+      {
+        "label": "Hours",
+        "default": 2.0
+      },
+      {
+        "label": "Waves/hour",
+        "default": 9.0
+      }
+    ],
+    "expr": "a*b"
+  },
+  {
+    "name": "Wetsuit thickness",
+    "unit": "mm",
+    "fields": [
+      {
+        "label": "Water temp (\u00b0C)",
+        "default": 16.0
+      }
+    ],
+    "expr": "24-a"
+  },
+  {
+    "name": "Board length cm",
+    "unit": "cm",
+    "fields": [
+      {
+        "label": "Feet",
+        "default": 6.0
+      },
+      {
+        "label": "Inches",
+        "default": 2.0
+      }
+    ],
+    "expr": "(a*12+b)*2.54"
+  },
+  {
+    "name": "Tide surf window",
+    "unit": "hours",
+    "fields": [
+      {
+        "label": "Best from hour",
+        "default": 9.0
+      },
+      {
+        "label": "Best to hour",
+        "default": 13.0
+      }
+    ],
+    "expr": "b-a"
+  },
+  {
+    "name": "Sunscreen reapply",
+    "unit": "applications",
+    "fields": [
+      {
+        "label": "Hours",
+        "default": 3.0
+      },
+      {
+        "label": "Every (h)",
+        "default": 1.5
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Trip cost per wave",
+    "unit": "\u20ac/wave",
+    "fields": [
+      {
+        "label": "Trip (\u20ac)",
+        "default": 60.0
+      },
+      {
+        "label": "Waves",
+        "default": 18.0
+      }
+    ],
+    "expr": "a/b"
+  },
+  {
+    "name": "Fin area guide",
+    "unit": "cm\u00b2",
+    "fields": [
+      {
+        "label": "Weight (kg)",
+        "default": 75.0
+      },
+      {
+        "label": "Factor",
+        "default": 1.9
+      }
+    ],
+    "expr": "a*b"
+  },
+  {
+    "name": "Duck dive depth",
+    "unit": "m",
+    "fields": [
+      {
+        "label": "Wave height (m)",
+        "default": 1.6
+      },
+      {
+        "label": "Factor",
+        "default": 0.8
+      }
+    ],
+    "expr": "a*b"
+  },
+  {
+    "name": "Forecast score",
+    "unit": "/10",
+    "fields": [
+      {
+        "label": "Height score",
+        "default": 7.0
+      },
+      {
+        "label": "Period score",
+        "default": 8.0
+      },
+      {
+        "label": "Wind score",
+        "default": 6.0
+      }
+    ],
+    "expr": "(a+b+c)/3"
+  }
+]

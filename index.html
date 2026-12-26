@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surfing Steroid</title><meta name="description" content="Board volume, waves and session timing dialled in — 12 free local tools for surfers and bodyboarders. No account, no upload.">
+<style>:root{--a:#0284c7;--b:#facc15}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
+header{background:linear-gradient(135deg,var(--a),var(--b));padding:28px 20px;color:#fff}h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px)}header p{margin:0;opacity:.95;max-width:720px}
+main{max-width:980px;margin:0 auto;padding:18px;display:grid;gap:16px}.card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
+input,select,button,textarea{font:inherit;border-radius:10px;border:1px solid #475569;padding:10px 12px;background:#0f172a;color:#e2e8f0}
+button{background:var(--a);border:0;color:#fff;cursor:pointer;font-weight:600}button.ghost{background:#334155}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}label{display:grid;gap:5px;font-size:14px;color:#cbd5e1}
+#result{font-size:clamp(30px,6vw,48px);font-weight:800;color:#fff}#unit{color:#94a3b8;font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tools button{background:#334155}.tools button.on{background:var(--a)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}small{color:#94a3b8}a{color:#7dd3fc}:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+</style></head><body>
+<header><h1>🏄 Surfing Steroid</h1><p>Board volume, waves and session timing dialled in — 12 free local tools for surfers and bodyboarders. No account, no upload, works offline.</p></header>
+<main>
+<section class="card"><div class="row"><input id="q" type="search" placeholder="Search tools…" aria-label="Search tools" style="flex:1;min-width:180px">
+<button id="fav" class="ghost" type="button">☆ Favourite</button></div><div class="tools" id="tools" style="margin-top:12px"></div></section>
+<section class="card"><h2 id="tname"></h2><div class="grid" id="fields"></div>
+<p><span id="result">–</span> <span id="unit"></span></p>
+<div class="row"><button id="copy" type="button">Copy summary</button><button id="exp" class="ghost" type="button">Export JSON</button>
+<label class="ghost" style="padding:10px 12px;border-radius:10px;background:#334155;cursor:pointer">Import JSON<input id="imp" type="file" accept="application/json" hidden></label></div>
+<p><small>Estimates from standard formulas — check critical values before acting. Your inputs stay in this browser (localStorage).</small></p></section>
+</main>
+<script>
+const TOOLS=[{"name": "Board volume guide", "unit": "litres", "fields": [{"label": "Weight (kg)", "default": 75.0}, {"label": "Litres per kg", "default": 0.45}], "expr": "a*b"}, {"name": "Wave period power", "unit": "kW/m", "fields": [{"label": "Height (m)", "default": 1.6}, {"label": "Period (s)", "default": 11.0}], "expr": "0.49*a*a*b"}, {"name": "Paddle out time", "unit": "minutes", "fields": [{"label": "Distance (m)", "default": 220.0}, {"label": "Speed (m/min)", "default": 45.0}], "expr": "a/b"}, {"name": "Session waves", "unit": "waves", "fields": [{"label": "Hours", "default": 2.0}, {"label": "Waves/hour", "default": 9.0}], "expr": "a*b"}, {"name": "Wetsuit thickness", "unit": "mm", "fields": [{"label": "Water temp (\u00b0C)", "default": 16.0}], "expr": "24-a"}, {"name": "Board length cm", "unit": "cm", "fields": [{"label": "Feet", "default": 6.0}, {"label": "Inches", "default": 2.0}], "expr": "(a*12+b)*2.54"}, {"name": "Tide surf window", "unit": "hours", "fields": [{"label": "Best from hour", "default": 9.0}, {"label": "Best to hour", "default": 13.0}], "expr": "b-a"}, {"name": "Sunscreen reapply", "unit": "applications", "fields": [{"label": "Hours", "default": 3.0}, {"label": "Every (h)", "default": 1.5}], "expr": "a/b"}, {"name": "Trip cost per wave", "unit": "\u20ac/wave", "fields": [{"label": "Trip (\u20ac)", "default": 60.0}, {"label": "Waves", "default": 18.0}], "expr": "a/b"}, {"name": "Fin area guide", "unit": "cm\u00b2", "fields": [{"label": "Weight (kg)", "default": 75.0}, {"label": "Factor", "default": 1.9}], "expr": "a*b"}, {"name": "Duck dive depth", "unit": "m", "fields": [{"label": "Wave height (m)", "default": 1.6}, {"label": "Factor", "default": 0.8}], "expr": "a*b"}, {"name": "Forecast score", "unit": "/10", "fields": [{"label": "Height score", "default": 7.0}, {"label": "Period score", "default": 8.0}, {"label": "Wind score", "default": 6.0}], "expr": "(a+b+c)/3"}];
+const $=id=>document.getElementById(id);let cur=0,favs=JSON.parse(localStorage.getItem("surfing-steroid_favs")||"[]");
+function calc(t,v){const[a,b,c,d]=v;const log=Math.log,log2=Math.log2,log10=Math.log10,cos=Math.cos,atan=Math.atan,sqrt=Math.sqrt,pi=Math.PI;return eval(t.expr);}
+function renderTools(){const q=$("q").value.toLowerCase();$("tools").innerHTML="";TOOLS.forEach((t,i)=>{if(q&&!t.name.toLowerCase().includes(q))return;
+const btn=document.createElement("button");btn.type="button";btn.textContent=(favs.includes(i)?"★ ":"")+t.name;btn.className=i===cur?"on":"";
+btn.onclick=()=>{cur=i;render();};$("tools").appendChild(btn);});}
+function values(){return [...document.querySelectorAll("#fields input")].map(x=>parseFloat(x.value)||0);}
+function update(){const t=TOOLS[cur];let r;try{r=calc(t,values());}catch(e){r=NaN;}
+$("result").textContent=isFinite(r)?(Math.round(r*100)/100).toLocaleString("en-US"):"–";$("unit").textContent=t.unit;
+$("fav").textContent=favs.includes(cur)?"★ Favourited":"☆ Favourite";}
+function render(){const t=TOOLS[cur];$("tname").textContent=t.name;$("fields").innerHTML="";
+t.fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;const inp=document.createElement("input");
+inp.type="number";inp.step="any";inp.value=f.default;inp.oninput=update;l.appendChild(inp);$("fields").appendChild(l);});
+renderTools();update();}
+$("q").oninput=renderTools;
+$("fav").onclick=()=>{favs=favs.includes(cur)?favs.filter(x=>x!==cur):[...favs,cur];localStorage.setItem("surfing-steroid_favs",JSON.stringify(favs));renderTools();update();};
+$("copy").onclick=()=>{const t=TOOLS[cur];const txt=t.name+": "+$("result").textContent+" "+t.unit+" ("+t.fields.map((f,i)=>f.label+"="+values()[i]).join(", ")+")";
+navigator.clipboard&&navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy summary",1500);};
+$("exp").onclick=()=>{const blob=new Blob([JSON.stringify({tool:TOOLS[cur].name,values:values(),favs},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="surfing-steroid.json";a.click();};
+$("imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(s=>{try{const j=JSON.parse(s);
+const i=TOOLS.findIndex(t=>t.name===j.tool);if(i>=0){cur=i;render();[...document.querySelectorAll("#fields input")].forEach((x,k)=>x.value=j.values[k]??x.value);update();}}catch(_){}});};
+render();
+</script></body></html>
